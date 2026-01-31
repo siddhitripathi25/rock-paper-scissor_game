@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Rock Paper Scissors</h1>
+
+    <div class="talle">
+        <div class="score-box">
+            <span>PLAYER</span>
+            <strong id="player-score">0</strong>
+        </div>
+        <div class="score-box">
+            <span>COMPUTER</span>
+            <strong id="computer-score">0</strong>
+        </div>
+    </div>
+
+    <div class="game-area">
+        <div class="choice-card" id="rock" onclick="playGame('rock')">
+            <span style="font-size: 4rem;">✊</span>
+            <span>Rock</span>
+        </div>
+        <div class="choice-card" id="paper" onclick="playGame('paper')">
+            <span style="font-size: 4rem;">✋</span>
+            <span>Paper</span>
+        </div>
+        <div class="choice-card" id="scissors" onclick="playGame('scissors')">
+            <span style="font-size: 4rem;">✌️</span>
+            <span>Scissors</span>
+        </div>
+    </div>
+
+    <div class="result">
+        <p id="moves-display">Choose your weapon!</p>
+        <div id="outcome"></div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+:root {
+    --primary-color: #00fff2; /* Cyan Neon */
+    --secondary-color: #ff00ff; /* Magenta Neon */
+    --bg-color: #1a1a2e; /* Dark Blue */
+    --card-bg: #16213e; /* Slightly lighter dark blue */
+    --text-color: #fff;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Background Particle Effect Simulation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.2;
+    z-index: -1;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+h1 {
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+    text-align: center;
+}
+
+.talle {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+}
+
+.score-box {
+    text-align: center;
+}
+
+.score-box span {
+    display: block;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.score-box strong {
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+.game-area {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.choice-card {
+    background: var(--card-bg);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.choice-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+.choice-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+}
+
+.choice-card span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.result {
+    text-align: center;
+    min-height: 100px;
+}
+
+.result p {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+#outcome {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px var(--primary-color);
+    min-height: 2.5rem;
+}
+
+/* Animations included in script */
+.winner {
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 30px var(--primary-color); }
+    100% { transform: scale(1); }
+}
